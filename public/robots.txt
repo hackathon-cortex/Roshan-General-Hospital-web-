@@ -1,0 +1,3 @@
+# robots.txt for Roshan General Hospital
+User-agent: *
+Allow: /

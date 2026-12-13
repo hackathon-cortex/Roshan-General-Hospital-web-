@@ -1,0 +1,1793 @@
+/* ==========================================================================
+   Roshan General Hospital — Refined Grey, White & Ice-Blue Makeover
+   Imported after App.css in main.jsx.
+   All new component classes are prefixed with "rgh-".
+   ========================================================================== */
+
+:root {
+  /* Typography Tokens */
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Figtree', 'Noto Sans Gujarati', system-ui, sans-serif;
+
+  /* Brand Navy & Accent Green */
+  --navy: #173B59;
+  --navy-hover: #214E73;
+  --green: #1FA463;
+  --green-hover: #17804D;
+
+  /* Original Ice-Blue Panel Tints */
+  --ice-50: #EAF3F8;
+  --ice-100: #DCEBF4;
+  --ice-200: #A9C9DE;
+
+  /* Neutral Grey Scale (Slate) */
+  --slate-50: #F8FAFB;
+  --slate-100: #F1F4F7;
+  --slate-200: #E3E8ED;
+  --slate-300: #CBD3DB;
+  --slate-400: #9AA6B2;
+  --slate-500: #6B7885;
+  --slate-600: #4E5A66;
+  --slate-700: #36404A;
+  --slate-800: #232B33;
+  --slate-900: #151B21;
+
+  /* Soft Block Tints + Darker Icon Shades */
+  --tint-blue-bg: #EAF2F8;
+  --tint-blue-icon: #2A5F8A;
+  --tint-teal-bg: #E6F3F3;
+  --tint-teal-icon: #0F6F77;
+  --tint-rose-bg: #FBEFF0;
+  --tint-rose-icon: #B1272D;
+  --tint-violet-bg: #F1EFF8;
+  --tint-violet-icon: #53389F;
+  --tint-amber-bg: #FBF4E6;
+  --tint-amber-icon: #9A6208;
+
+  /* Override Legacy Theme Tokens */
+  --color-deep-blue: var(--navy);
+  --color-body-text: var(--slate-600);
+  --color-ice-blue: var(--ice-50);
+  --color-powder-blue: var(--ice-100);
+  --color-soft-blue: var(--ice-200);
+  --color-border-blue: var(--slate-200);
+  --color-fresh-green: var(--green);
+
+  --brand: var(--navy);
+  --brand-dark: var(--slate-800);
+  --brand-light: var(--tint-blue-icon);
+  --text: var(--navy);
+  --muted: var(--slate-600);
+  --bg: #FFFFFF;
+  --border: var(--slate-200);
+
+  --rgh-shadow: 0 2px 8px rgba(23, 59, 89, 0.06);
+  --rgh-radius-sm: 10px;
+  --rgh-radius-md: 16px;
+  --rgh-radius-lg: 28px;
+}
+
+/* ==========================================================================
+   Base Typography, Line Length & Accessibility
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--slate-600);
+  background: #FFFFFF;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--navy);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 4.4vw, 3.65rem);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+p, li {
+  max-width: 70ch;
+}
+
+strong, b {
+  font-weight: 600;
+}
+
+/* Sentence case enforcement */
+.rgh-app button,
+.rgh-app .btn,
+.rgh-app label,
+.rgh-app .rgh-eyebrow,
+.rgh-app .rgh-chip,
+.rgh-app .rgh-status-chip {
+  text-transform: none;
+}
+
+/* Visible Focus Rings (Green #1FA463) */
+*:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Layout Containers */
+body .main {
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body .section {
+  padding: 0;
+  margin: 0;
+}
+
+.rgh-container {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.rgh-band {
+  padding: 68px 0;
+  position: relative;
+}
+
+.rgh-band--white {
+  background: #FFFFFF;
+}
+
+.rgh-band--slate {
+  background: var(--slate-50);
+  border-top: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.rgh-band--slate-100 {
+  background: var(--slate-100);
+  border-top: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+/* ==========================================================================
+   Buttons (Green #1FA463 primary only, hover #17804D)
+   ========================================================================== */
+.rgh-btn,
+body .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  background: var(--green);
+  color: #FFFFFF;
+  border: 1.5px solid var(--green);
+  box-shadow: var(--rgh-shadow);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.rgh-btn:hover,
+body .btn:hover {
+  background: var(--green-hover);
+  border-color: var(--green-hover);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: var(--rgh-shadow);
+}
+
+.rgh-btn--lg,
+body .btn-large {
+  padding: 13px 26px;
+  font-size: 1.02rem;
+}
+
+.rgh-btn--sm {
+  padding: 9px 15px;
+  font-size: 0.92rem;
+  border-radius: 8px;
+}
+
+.rgh-btn--outline,
+body .btn-secondary,
+body .btn-outline-large {
+  background: #FFFFFF;
+  color: var(--navy);
+  border: 1.5px solid var(--slate-300);
+  box-shadow: none;
+}
+
+.rgh-btn--outline:hover,
+body .btn-secondary:hover,
+body .btn-outline-large:hover {
+  background: var(--slate-50);
+  border-color: var(--navy);
+  color: var(--navy);
+  transform: translateY(-1px);
+  box-shadow: var(--rgh-shadow);
+}
+
+/* ==========================================================================
+   Light Top Bar (Slate-100) + White Sticky Header (Slate-200 bottom border)
+   ========================================================================== */
+.rgh-topbar {
+  background: var(--slate-100);
+  color: var(--slate-700);
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.rgh-topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 7px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.rgh-topbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--slate-700);
+  font-weight: 500;
+}
+
+.rgh-dot-marker {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.rgh-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.rgh-topbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--slate-700);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 160ms ease;
+}
+
+.rgh-topbar-link:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+.rgh-sticky-shell {
+  position: sticky;
+  top: 0;
+  z-index: 950;
+}
+
+body .header {
+  position: relative;
+  top: auto !important;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--slate-200);
+  box-shadow: none;
+}
+
+body .header-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+body .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+body .brand-emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  color: var(--navy);
+}
+
+body .brand-text {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+body .brand-subtext {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--slate-500);
+  font-weight: 500;
+}
+
+body .nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+body .nav a {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--slate-700);
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+body .nav a:hover {
+  background: var(--slate-50);
+  color: var(--navy);
+}
+
+body .nav a.active {
+  background: var(--slate-100);
+  color: var(--navy);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--green);
+}
+
+body .nav a.nav-contact-btn,
+body .nav a.rgh-nav-cta {
+  background: var(--green);
+  color: #FFFFFF;
+  border: 1.5px solid var(--green);
+  border-radius: 9px;
+  font-weight: 600;
+  padding: 9px 16px;
+  margin-left: 8px;
+  box-shadow: var(--rgh-shadow);
+}
+
+body .nav a.nav-contact-btn:hover,
+body .nav a.nav-contact-btn.active,
+body .nav a.rgh-nav-cta:hover,
+body .nav a.rgh-nav-cta.active {
+  background: var(--green-hover);
+  border-color: var(--green-hover);
+  color: #FFFFFF;
+  box-shadow: var(--rgh-shadow);
+}
+
+body .hamburger {
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 9px;
+}
+
+body .mobile-menu a.rgh-nav-cta,
+body .mobile-menu a.nav-contact-btn {
+  background: var(--green);
+  color: #FFFFFF;
+}
+
+body .mobile-menu a.rgh-nav-cta:hover,
+body .mobile-menu a.nav-contact-btn:hover {
+  background: var(--green-hover);
+}
+
+/* ==========================================================================
+   SectionHeader Component
+   ========================================================================== */
+.rgh-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.rgh-section-header--center {
+  align-items: center;
+  text-align: center;
+}
+
+.rgh-section-header--left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.rgh-section-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rgh-section-rule {
+  width: 28px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--slate-300);
+  display: inline-block;
+}
+
+.rgh-section-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.rgh-section-subtitle {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 1.04rem;
+  line-height: 1.65;
+  max-width: 64ch;
+}
+
+/* ==========================================================================
+   Unified Light Rounded PageHero Panel (matches Home Hero)
+   ========================================================================== */
+.rgh-hero-wrap {
+  padding: 24px 0 36px;
+  background: #FFFFFF;
+}
+
+.rgh-hero-panel {
+  border-radius: var(--rgh-radius-lg);
+  background: linear-gradient(155deg, #FFFFFF 0%, var(--slate-100) 100%);
+  border: 1px solid var(--slate-200);
+  box-shadow: var(--rgh-shadow);
+  padding: 40px 44px;
+  min-height: clamp(460px, calc(100vh - 220px), 740px);
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.rgh-hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.rgh-hero-breadcrumbs .breadcrumbs {
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+  color: var(--slate-500);
+}
+
+.rgh-hero-breadcrumbs .breadcrumbs a {
+  color: var(--navy);
+}
+
+.rgh-hero-breadcrumbs .breadcrumbs span {
+  color: var(--slate-500);
+}
+
+.rgh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  color: var(--slate-700);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.rgh-hero-title {
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.35rem, 4.2vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  line-height: 1.14;
+}
+
+.rgh-hero-title span {
+  display: block;
+}
+
+.rgh-hero-subtitle {
+  margin: 0 0 26px;
+  font-size: 1.08rem;
+  color: var(--slate-600);
+  max-width: 56ch;
+  line-height: 1.65;
+}
+
+.rgh-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.rgh-hero-meta {
+  width: 100%;
+  padding-top: 16px;
+  border-top: 1px solid var(--slate-200);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 0.92rem;
+  color: var(--slate-600);
+}
+
+.rgh-hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rgh-hero-meta-item a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rgh-hero-meta-item a:hover {
+  text-decoration: underline;
+}
+
+.rgh-hero-right {
+  position: relative;
+}
+
+.rgh-hero-visual-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--rgh-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 330px;
+}
+
+.rgh-hero-visual-card svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Hide legacy internal HeroMedicalIllustration floating pills so PageHero chips control them uniformly */
+.rgh-hero-visual-card .hero-float-pill {
+  display: none;
+}
+
+.rgh-hero-chips {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+}
+
+.rgh-hero-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  color: var(--navy);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--rgh-shadow);
+}
+
+.rgh-hero-chip--1 {
+  top: 6px;
+  right: 8px;
+}
+
+.rgh-hero-chip--2 {
+  bottom: 46px;
+  left: 6px;
+}
+
+.rgh-hero-chip--3 {
+  bottom: 6px;
+  right: 14px;
+}
+
+/* Illustration Mosaic for Departments / Doctors / Facilities inside Hero Card */
+.rgh-hero-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  width: 100%;
+  max-width: 360px;
+  padding: 16px;
+}
+
+.rgh-hero-mosaic-tile {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.rgh-hero-mosaic-tile span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ==========================================================================
+   Soft Color-Coded Cards (Blue, Teal, Rose, Violet, Amber, Ice-Blue)
+   ========================================================================== */
+.rgh-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.rgh-highlight-card {
+  border-radius: var(--rgh-radius-md);
+  padding: 26px 24px;
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--rgh-shadow);
+  transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+
+.rgh-highlight-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--slate-300);
+  background: var(--slate-50);
+}
+
+.rgh-highlight-icon,
+.rgh-icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  color: var(--slate-700);
+}
+
+.rgh-icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.rgh-highlight-card h3 {
+  margin: 0;
+  font-size: 1.24rem;
+  color: var(--navy);
+}
+
+.rgh-highlight-card p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--slate-600);
+  line-height: 1.6;
+}
+
+/* Neutral Grey Card Shades (uniform across all blocks) */
+.rgh-tone-blue,
+.rgh-tone-navy,
+.rgh-tone-ice,
+.rgh-tone-teal,
+.rgh-tone-amber,
+.rgh-tone-rose,
+.rgh-tone-violet {
+  background: #FFFFFF;
+  border-color: var(--slate-200);
+}
+
+.rgh-band--white .rgh-tone-blue,
+.rgh-band--white .rgh-tone-navy,
+.rgh-band--white .rgh-tone-ice,
+.rgh-band--white .rgh-tone-teal,
+.rgh-band--white .rgh-tone-amber,
+.rgh-band--white .rgh-tone-rose,
+.rgh-band--white .rgh-tone-violet {
+  background: var(--slate-50);
+}
+
+.rgh-tone-blue .rgh-highlight-icon,
+.rgh-tone-blue .rgh-icon-circle,
+.rgh-tone-navy .rgh-highlight-icon,
+.rgh-tone-navy .rgh-icon-circle,
+.rgh-tone-ice .rgh-highlight-icon,
+.rgh-tone-ice .rgh-icon-circle,
+.rgh-tone-teal .rgh-highlight-icon,
+.rgh-tone-teal .rgh-icon-circle,
+.rgh-tone-amber .rgh-highlight-icon,
+.rgh-tone-amber .rgh-icon-circle,
+.rgh-tone-rose .rgh-highlight-icon,
+.rgh-tone-rose .rgh-icon-circle,
+.rgh-tone-violet .rgh-highlight-icon,
+.rgh-tone-violet .rgh-icon-circle {
+  background: var(--slate-100);
+  color: var(--slate-700);
+  border-color: var(--slate-200);
+}
+
+/* ==========================================================================
+   About Page — Short Intro + 3 Ticks & Merged 3-Column Framed Section
+   ========================================================================== */
+.rgh-about-intro-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.rgh-about-visual-card {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--rgh-radius-md);
+  padding: 24px;
+}
+
+.rgh-tick-list {
+  list-style: none;
+  margin: 22px 0 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rgh-tick-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--slate-700);
+  font-weight: 500;
+}
+
+.rgh-tick-icon {
+  color: var(--slate-700);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.rgh-pillars-frame {
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--rgh-radius-lg);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  box-shadow: var(--rgh-shadow);
+}
+
+.rgh-pillar-col {
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-right: 1px solid var(--slate-200);
+}
+
+.rgh-pillar-col:last-child {
+  border-right: none;
+}
+
+.rgh-pillar-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  border: 1px solid var(--slate-200);
+  background: var(--slate-100);
+  color: var(--slate-700);
+}
+
+.rgh-pillar-circle--blue,
+.rgh-pillar-circle--teal,
+.rgh-pillar-circle--amber {
+  background: var(--slate-100);
+  color: var(--slate-700);
+}
+
+.rgh-pillar-col h3 {
+  margin: 0;
+  font-size: 1.32rem;
+  color: var(--navy);
+}
+
+.rgh-pillar-col p {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 0.98rem;
+}
+
+.rgh-pillar-links {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.rgh-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.rgh-inline-link:hover {
+  color: var(--green-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rgh-about-location-card {
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--rgh-radius-md);
+  padding: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  box-shadow: var(--rgh-shadow);
+}
+
+/* ==========================================================================
+   Slim Notice Banner
+   ========================================================================== */
+.rgh-slim-banner {
+  background: var(--slate-50);
+  border-top: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--slate-200);
+  color: var(--slate-700);
+  padding: 13px 0;
+}
+
+.rgh-slim-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.94rem;
+}
+
+.rgh-slim-banner-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--slate-700);
+}
+
+.rgh-slim-banner-icon {
+  color: var(--slate-700);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Departments Bento Grid & Filter Row
+   ========================================================================== */
+.rgh-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+
+.rgh-filter-pill {
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid var(--slate-300);
+  background: #FFFFFF;
+  color: var(--slate-700);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.rgh-filter-pill:hover {
+  background: var(--slate-100);
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.rgh-filter-pill.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.rgh-dept-bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.rgh-dept-card {
+  border-radius: var(--rgh-radius-md);
+  padding: 28px;
+  border: 1px solid var(--slate-200);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: var(--rgh-shadow);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.rgh-dept-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--slate-300);
+}
+
+.rgh-dept-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rgh-dept-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+.rgh-dept-desc {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.rgh-dept-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rgh-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  color: var(--navy);
+  border: 1px solid var(--slate-300);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.rgh-expand-btn:hover {
+  background: var(--slate-50);
+  border-color: var(--navy);
+}
+
+.rgh-dept-expand-panel {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--slate-300);
+  font-size: 0.94rem;
+  color: var(--slate-700);
+}
+
+/* ==========================================================================
+   Doctors Grid (Equal Height Cards + Visiting Slots)
+   ========================================================================== */
+.rgh-doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.rgh-doctor-card {
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--rgh-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--rgh-shadow);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.rgh-doctor-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--slate-300);
+}
+
+.rgh-doctor-banner {
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.rgh-doctor-banner--blue,
+.rgh-doctor-banner--navy,
+.rgh-doctor-banner--slate,
+.rgh-doctor-banner--teal,
+.rgh-doctor-banner--amber,
+.rgh-doctor-banner--rose,
+.rgh-doctor-banner--violet {
+  background: var(--slate-100);
+}
+
+.rgh-doctor-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--slate-700);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #FFFFFF;
+  box-shadow: var(--rgh-shadow);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rgh-doctor-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rgh-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  color: var(--navy);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.rgh-doctor-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.rgh-doctor-name {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 1.32rem;
+  color: var(--navy);
+}
+
+.rgh-doctor-role {
+  margin: 0 0 12px;
+  color: var(--slate-700);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.rgh-doctor-bio {
+  margin: 0 0 20px;
+  color: var(--slate-600);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.rgh-doctor-actions {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.rgh-visiting-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.rgh-doctor-card--compact .rgh-doctor-banner {
+  padding: 18px 20px;
+}
+
+.rgh-doctor-card--compact .rgh-doctor-avatar {
+  width: 56px;
+  height: 56px;
+  font-size: 1.15rem;
+}
+
+.rgh-doctor-card--compact .rgh-doctor-body {
+  padding: 18px 20px 20px;
+}
+
+.rgh-visiting-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  color: var(--slate-700);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  align-self: flex-start;
+}
+
+.rgh-opd-strip {
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--rgh-radius-md);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: var(--rgh-shadow);
+}
+
+/* ==========================================================================
+   Facilities — Soft Tint Blocks & Light Slate-100 Surgical Band
+   ========================================================================== */
+.rgh-facility-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.rgh-facility-card {
+  border-radius: var(--rgh-radius-md);
+  padding: 28px;
+  border: 1px solid var(--slate-200);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--rgh-shadow);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.rgh-facility-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--slate-300);
+}
+
+.rgh-facility-card h3 {
+  margin: 0;
+  font-size: 1.32rem;
+  color: var(--navy);
+}
+
+.rgh-facility-card p {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 0.96rem;
+}
+
+.rgh-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  color: var(--slate-700);
+}
+
+.rgh-tone-blue .rgh-status-chip,
+.rgh-tone-navy .rgh-status-chip,
+.rgh-tone-rose .rgh-status-chip,
+.rgh-tone-violet .rgh-status-chip,
+.rgh-tone-teal .rgh-status-chip,
+.rgh-tone-amber .rgh-status-chip { color: var(--slate-700); }
+
+/* Light Slate-100 Surgical & Therapy Panel with White Cards */
+.rgh-surgical-band {
+  padding: 84px 0;
+  background: var(--slate-100);
+  border-top: 1px solid var(--slate-200);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.rgh-surgical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.rgh-surgical-card {
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--rgh-radius-md);
+  padding: 32px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  box-shadow: var(--rgh-shadow);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.rgh-surgical-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--slate-300);
+}
+
+.rgh-surgical-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--slate-200);
+  background: var(--slate-100);
+  color: var(--slate-700);
+}
+
+.rgh-surgical-card--amber .rgh-surgical-icon,
+.rgh-surgical-card--blue .rgh-surgical-icon,
+.rgh-surgical-card--green .rgh-surgical-icon,
+.rgh-surgical-card--rose .rgh-surgical-icon,
+.rgh-surgical-card--teal .rgh-surgical-icon {
+  background: var(--slate-100);
+  color: var(--slate-700);
+}
+
+.rgh-surgical-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.38rem;
+  color: var(--navy);
+}
+
+.rgh-surgical-card p {
+  margin: 0 0 14px;
+  color: var(--slate-600);
+  font-size: 0.98rem;
+}
+
+.rgh-surgical-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+  color: var(--slate-700);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Contact & Location Pages
+   ========================================================================== */
+.rgh-action-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.rgh-action-card {
+  border-radius: var(--rgh-radius-md);
+  padding: 28px 24px;
+  border: 1px solid var(--slate-200);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--slate-700);
+  box-shadow: var(--rgh-shadow);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.rgh-action-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--slate-300);
+}
+
+.rgh-action-card h3 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.rgh-action-card p {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 0.96rem;
+}
+
+.rgh-contact-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.rgh-reception-card {
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--rgh-radius-md);
+  padding: 32px;
+  box-shadow: var(--rgh-shadow);
+}
+
+.rgh-reception-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.rgh-reception-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.rgh-reception-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rgh-reception-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--slate-100);
+  color: var(--slate-700);
+  border: 1px solid var(--slate-200);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rgh-reception-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--slate-500);
+}
+
+.rgh-reception-value {
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.rgh-reception-value:hover {
+  color: var(--green-hover);
+  text-decoration: underline;
+}
+
+.rgh-form-card {
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  border-radius: var(--rgh-radius-md);
+  padding: 32px;
+  box-shadow: var(--rgh-shadow);
+}
+
+.rgh-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.rgh-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.rgh-form-group label {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--navy);
+}
+
+.rgh-form-group input,
+.rgh-form-group select,
+.rgh-form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--slate-300);
+  background: var(--slate-50);
+  color: var(--slate-800);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.rgh-form-group input:focus,
+.rgh-form-group select:focus,
+.rgh-form-group textarea:focus {
+  background: #FFFFFF;
+  border-color: var(--green);
+  outline: 3px solid rgba(31, 164, 99, 0.22);
+  outline-offset: 0;
+}
+
+.rgh-form-submit-box {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--slate-50);
+  border: 1px solid var(--slate-200);
+}
+
+.rgh-map-frame {
+  border-radius: var(--rgh-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--slate-200);
+  box-shadow: var(--rgh-shadow);
+  background: var(--slate-50);
+}
+
+/* ==========================================================================
+   Light Reception CTA Band + Charcoal Slate-800 Footer + Floating WhatsApp
+   ========================================================================== */
+.rgh-footer-cta {
+  background: var(--slate-50);
+  border-top: 1px solid var(--slate-200);
+  padding: 40px 0;
+}
+
+.rgh-footer-cta-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--slate-200);
+  border-radius: 20px;
+  padding: 30px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  box-shadow: var(--rgh-shadow);
+}
+
+.rgh-footer-cta-panel h2 {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+}
+
+.rgh-footer-cta-panel p {
+  margin: 0;
+  color: var(--slate-600);
+  font-size: 1rem;
+}
+
+.rgh-footer-cta-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+body .footer {
+  background: var(--slate-800);
+  color: var(--slate-200);
+  border-top: 1px solid var(--slate-700);
+  padding: 52px 28px 32px;
+}
+
+body .footer-col h3 {
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-bottom-color: var(--slate-700);
+}
+
+body .footer-col p {
+  color: var(--slate-200);
+}
+
+body .footer a {
+  color: var(--slate-200);
+}
+
+body .footer a:hover {
+  color: #FFFFFF;
+}
+
+body .footer-columns {
+  border-bottom-color: var(--slate-700);
+}
+
+body .footer-division-text {
+  color: var(--slate-400);
+}
+
+/* Floating WhatsApp Button (Desktop only; mobile keeps quick-actions-bar) */
+.rgh-floating-whatsapp {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: var(--rgh-shadow);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.rgh-floating-whatsapp:hover {
+  background: var(--green-hover);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Legal & NotFound inner spacing */
+.rgh-legal-wrap {
+  padding: 48px 0 64px;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rgh-highlight-card,
+  .rgh-dept-card,
+  .rgh-doctor-card,
+  .rgh-facility-card,
+  .rgh-surgical-card,
+  .rgh-action-card,
+  .rgh-btn,
+  .rgh-floating-whatsapp {
+    transition: none !important;
+  }
+
+  .rgh-highlight-card:hover,
+  .rgh-dept-card:hover,
+  .rgh-doctor-card:hover,
+  .rgh-facility-card:hover,
+  .rgh-surgical-card:hover,
+  .rgh-action-card:hover,
+  .rgh-btn:hover,
+  .rgh-floating-whatsapp:hover {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive Rules (1366, 768, 390)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .rgh-hero-panel {
+    padding: 34px 30px;
+    gap: 28px;
+    min-height: auto;
+  }
+
+  .rgh-highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rgh-dept-bento,
+  .rgh-facility-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rgh-about-intro-grid,
+  .rgh-contact-split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 900px) {
+  .rgh-hero-panel {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .rgh-pillars-frame {
+    grid-template-columns: 1fr;
+  }
+
+  .rgh-pillar-col {
+    border-right: none;
+    border-bottom: 1px solid var(--slate-200);
+  }
+
+  .rgh-pillar-col:last-child {
+    border-bottom: none;
+  }
+
+  .rgh-surgical-grid,
+  .rgh-action-cards-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .rgh-floating-whatsapp {
+    display: none;
+  }
+
+  body .footer {
+    padding-bottom: 92px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Hide floating chips on mobile */
+  .rgh-hero-chips {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .rgh-container,
+  .rgh-topbar-inner,
+  body .header-content {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .rgh-topbar-inner {
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+
+  .rgh-hero-wrap {
+    padding: 16px 0 28px;
+  }
+
+  .rgh-hero-panel {
+    border-radius: 20px;
+    padding: 24px 20px;
+  }
+
+  .rgh-hero-title {
+    font-size: clamp(2rem, 8.5vw, 2.6rem);
+  }
+
+  .rgh-hero-visual-card {
+    padding: 14px;
+    min-height: 220px;
+  }
+
+  .rgh-band,
+  .rgh-surgical-band {
+    padding: 50px 0;
+  }
+
+  .rgh-highlights-grid,
+  .rgh-dept-bento,
+  .rgh-facility-grid,
+  .rgh-form-grid,
+  .rgh-doctor-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .rgh-surgical-card {
+    flex-direction: column;
+    padding: 24px 20px;
+  }
+
+  .rgh-form-card,
+  .rgh-reception-card,
+  .rgh-about-location-card,
+  .rgh-footer-cta-panel {
+    padding: 22px 18px;
+  }
+}
