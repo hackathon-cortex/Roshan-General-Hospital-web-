@@ -15,7 +15,9 @@ export default function CanonicalTag() {
     }
 
     const origin = window.location.origin
-    const canonicalUrl = `${origin}${pathname}`
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
+    const normalizedPath = pathname === '/' ? '' : pathname
+    const canonicalUrl = `${origin}${base}${normalizedPath || '/'}`
 
     let canonicalLink = document.querySelector('link[rel="canonical"]')
     if (!canonicalLink) {

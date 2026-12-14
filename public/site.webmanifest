@@ -2,16 +2,16 @@
   "name": "Roshan General Hospital",
   "short_name": "RGH",
   "description": "Roshan General Hospital in Saiyedwadi, Vatva, Ahmedabad, Gujarat, India.",
-  "start_url": "/",
+  "start_url": "./",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "./favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }
   ],
   "theme_color": "#173B59",
-  "background_color": "#EAF3F8",
+  "background_color": "#F8FAFB",
   "display": "standalone",
   "orientation": "portrait-primary"
 }

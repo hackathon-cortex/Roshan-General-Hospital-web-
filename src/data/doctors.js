@@ -1,13 +1,7 @@
 export const DOCTORS_NOTICE = {
-<<<<<<< HEAD
   title: 'Consultation & schedule confirmation',
   message:
     'Consultation timings and doctor availability can vary by day. Please call Roshan General Hospital reception before visiting to confirm OPD hours.',
-=======
-  title: 'Public Directory Profile Information',
-  message:
-    'Doctor profiles shown below reflect publicly listed associations and directory designations. Consultation timings and current availability should be confirmed directly with Roshan General Hospital prior to visiting.',
->>>>>>> 516efb8f6ec2e00b67828b8d552456f506ebb510
 }
 
 export const DOCTORS = [
@@ -16,7 +10,6 @@ export const DOCTORS = [
     name: 'Dr. Ziyauddin S. Kazi',
     initials: 'ZK',
     designation: 'Director & General Physician',
-<<<<<<< HEAD
     department: 'General Medicine',
     tone: 'navy',
     hospitalAssociation: 'Roshan General Hospital, Vatva, Ahmedabad',
@@ -25,20 +18,12 @@ export const DOCTORS = [
     tags: ['Director', 'General Physician'],
     photo: null,
     placeholder: false,
-=======
-    hospitalAssociation: 'Roshan General Hospital, Vatva, Ahmedabad',
-    sourceSummary:
-      'Listed as Director of Roshan General Hospital in hospital advertisements and as a General Physician in an online healthcare directory.',
-    tags: ['Director', 'General Physician'],
-    photo: null,
->>>>>>> 516efb8f6ec2e00b67828b8d552456f506ebb510
   },
   {
     id: 'rinkesh-panchal',
     name: 'Dr. Rinkesh Panchal',
     initials: 'RP',
     designation: 'General Physician',
-<<<<<<< HEAD
     department: 'General Medicine',
     tone: 'green',
     hospitalAssociation: 'Roshan General Hospital, Vatva, Ahmedabad',
@@ -47,19 +32,11 @@ export const DOCTORS = [
     tags: ['General Physician'],
     photo: null,
     placeholder: false,
-=======
-    hospitalAssociation: 'Roshan General Hospital, Vatva, Ahmedabad',
-    sourceSummary:
-      'Listed as a General Physician associated with Roshan General Hospital.',
-    tags: ['General Physician'],
-    photo: null,
->>>>>>> 516efb8f6ec2e00b67828b8d552456f506ebb510
   },
   {
     id: 'krunal-shah',
     name: 'Dr. Krunal Shah',
     initials: 'KS',
-<<<<<<< HEAD
     designation: 'Consultant Paediatrician — M.D. (PED)',
     department: 'Paediatrics',
     tone: 'teal',
@@ -144,13 +121,5 @@ export const VISITING_SPECIALISTS = [
     tone: 'teal',
     photo: null,
     placeholder: true,
-=======
-    designation: 'Paediatrics — M.D. (PED)',
-    hospitalAssociation: 'Roshan General Hospital, Vatva, Ahmedabad',
-    sourceSummary:
-      'Listed in an online healthcare directory with an M.D. (PED) designation and association with Roshan General Hospital.',
-    tags: ['M.D. (PED)', 'Paediatrics'],
-    photo: null,
->>>>>>> 516efb8f6ec2e00b67828b8d552456f506ebb510
   },
 ]

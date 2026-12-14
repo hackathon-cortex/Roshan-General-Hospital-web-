@@ -502,6 +502,7 @@ body .mobile-menu a.nav-contact-btn:hover {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
+  min-width: 0;
 }
 
 .rgh-hero-breadcrumbs .breadcrumbs {
@@ -591,6 +592,7 @@ body .mobile-menu a.nav-contact-btn:hover {
 
 .rgh-hero-right {
   position: relative;
+  min-width: 0;
 }
 
 .rgh-hero-visual-card {
@@ -598,12 +600,13 @@ body .mobile-menu a.nav-contact-btn:hover {
   background: #FFFFFF;
   border: 1px solid var(--slate-200);
   border-radius: 22px;
-  padding: 20px;
+  padding: 24px;
   box-shadow: var(--rgh-shadow);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 330px;
+  min-height: 360px;
 }
 
 .rgh-hero-visual-card svg {
@@ -618,7 +621,7 @@ body .mobile-menu a.nav-contact-btn:hover {
 
 .rgh-hero-chips {
   position: absolute;
-  inset: 14px;
+  inset: 12px;
   pointer-events: none;
 }
 
@@ -627,29 +630,29 @@ body .mobile-menu a.nav-contact-btn:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 13px;
+  padding: 6px 12px;
   border-radius: 999px;
   background: #FFFFFF;
   border: 1px solid var(--slate-200);
   color: var(--navy);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   box-shadow: var(--rgh-shadow);
 }
 
 .rgh-hero-chip--1 {
-  top: 6px;
-  right: 8px;
+  top: 2px;
+  right: 4px;
 }
 
 .rgh-hero-chip--2 {
-  bottom: 46px;
-  left: 6px;
+  bottom: 2px;
+  left: 4px;
 }
 
 .rgh-hero-chip--3 {
-  bottom: 6px;
-  right: 14px;
+  bottom: 2px;
+  right: 4px;
 }
 
 /* Illustration Mosaic for Departments / Doctors / Facilities inside Hero Card */
@@ -658,8 +661,8 @@ body .mobile-menu a.nav-contact-btn:hover {
   grid-template-columns: repeat(2, 1fr);
   gap: 14px;
   width: 100%;
-  max-width: 360px;
-  padding: 16px;
+  max-width: 380px;
+  padding: 36px 8px 40px;
 }
 
 .rgh-hero-mosaic-tile {
@@ -1719,6 +1722,17 @@ body .footer-division-text {
 }
 
 @media (max-width: 860px) {
+  body .nav {
+    display: none;
+  }
+
+  body .hamburger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
   .rgh-floating-whatsapp {
     display: none;
   }

@@ -38,7 +38,9 @@ const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
-])
+], {
+  basename: import.meta.env.BASE_URL,
+})
 
 const root = document.getElementById('root')
 if (!root) {
