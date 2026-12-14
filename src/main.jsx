@@ -1,3 +1,4 @@
+
 import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
@@ -5,10 +6,7 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { ToastProvider } from './components/Toast.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
 import App from './App.jsx'
-<<<<<<< HEAD
 import './styles/makeover.css'
-=======
->>>>>>> 516efb8f6ec2e00b67828b8d552456f506ebb510
 import LoadingScreen from './components/LoadingScreen.jsx'
 
 const Home = lazy(() => import('./pages/Home.jsx'))
